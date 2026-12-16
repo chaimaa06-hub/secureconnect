@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+build/
+dist/
+server-data/
+*.sqlite3*
+*.mfa-key
+*.pem
+.env
+.env.desktop
+deployment.json
+web/node_modules/
+web/dist/
+web/.vite/

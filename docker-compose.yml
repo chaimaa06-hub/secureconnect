@@ -1,0 +1,61 @@
+services:
+  web:
+    build: .
+    env_file: .env
+    environment:
+      SC_WEB_DOMAIN: ${SC_WEB_DOMAIN:-}
+      SECURECONNECT_WEB_DB: /data/web.sqlite3
+      SECURECONNECT_TRUSTED_PROXY: 172.29.63.2
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - web-data:/data
+    networks: [workspace]
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - |
+          import json
+          from urllib.parse import urlsplit
+          from urllib.request import Request, urlopen
+          from secureconnect.enterprise_config import web_origin
+          host = urlsplit(web_origin('http://localhost:3000')).netloc
+          request = Request('http://127.0.0.1:3000/api/health', headers={'Host': host})
+          with urlopen(request, timeout=5) as response:
+              health = json.load(response)
+          assert health['ok'] and health['web']
+      interval: 30s
+      timeout: 7s
+      retries: 3
+  caddy:
+    profiles: [online]
+    image: caddy:2-alpine
+    environment:
+      SC_WEB_DOMAIN: ${SC_WEB_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      workspace:
+        ipv4_address: 172.29.63.2
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+networks:
+  workspace:
+    ipam:
+      config:
+        - subnet: 172.29.63.0/24
+          ip_range: 172.29.63.128/25
+volumes:
+  web-data:
+  caddy-data:
+  caddy-config:

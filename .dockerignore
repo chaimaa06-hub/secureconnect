@@ -1,0 +1,16 @@
+.env*
+!.env.example
+.git
+.agents
+.codex
+.venv
+.pytest_cache
+**/__pycache__
+build
+dist
+server-data
+web/dist
+web/node_modules
+**/*.pem
+**/*.sqlite3*
+**/*.mfa-key

@@ -1,0 +1,5 @@
+{
+  "api": "https://localhost:8443",
+  "relay": "wss://localhost:8865/",
+  "ca": "server-data/tls/ca.pem"
+}

@@ -1,0 +1,7 @@
+PySide6-Essentials>=6.8,<7
+pycryptodome>=3.23,<4
+websockets>=15,<16
+cryptography>=46,<50
+argon2-cffi>=25.1,<26
+aiohttp>=3.13,<4
+python-dotenv>=1.1,<2

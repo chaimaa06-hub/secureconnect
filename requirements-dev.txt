@@ -1,0 +1,6 @@
+-r requirements.txt
+-r requirements-web.txt
+PyInstaller>=6.15,<7
+pytest>=8,<10
+httpx>=0.28,<1
+playwright>=1.56,<2
