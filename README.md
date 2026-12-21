@@ -206,6 +206,10 @@ Les sessions web utilisent un jeton Bearer gardé en mémoire et une preuve de p
 
 Les parcours et les relations sont détaillés dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+### Code cryptographique
+
+Consulter le [code cryptographique utilisé dans SecureConnect](docs/CRYPTOGRAPHIE.md) pour voir les fonctions appelées à la connexion, à l’envoi et à la réception des messages, et lors des transferts de fichiers.
+
 ## Security Lab et tests
 
 Se connecter en administrateur et ouvrir **Lab**. Sélectionner un scénario, cliquer sur **Run scenario**, puis comparer les données synthétiques transmises et les opérations réellement vérifiées. **Analytics** permet de choisir les tailles et le nombre de répétitions, de consulter les mesures AES, CMAC et RSA et d’exporter le CSV. Le débit dépend de la machine et ne constitue pas un classement de sécurité.
